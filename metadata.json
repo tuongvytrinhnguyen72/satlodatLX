@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix V2 Đèo Cao Mùa Mưa Lũ: Vượt  Điểm Sạt Lở Xứ Lạng",
+  "description": "Trò chơi nhập vai giáo dục 3D tương tác giúp học sinh nhận biết dấu hiệu, nguyên nhân và cách ứng phó an toàn khi xảy ra sạt lở đất trên đường đèo miền núi tỉnh Lạng Sơn.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

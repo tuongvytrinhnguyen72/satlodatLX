@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    background-color: #16202a;
+    color: #f1f5f9;
+  }
+
+  button,
+  textarea,
+  input {
+    font-family: inherit;
+  }
+
+  button:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #f59e0b;
+    outline-offset: 2px;
+  }
+}
+
+/* Smooth danger edge flash when selecting a wrong option */
+@keyframes dangerVignetteFlash {
+  0% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.92;
+  }
+  45% {
+    opacity: 0.45;
+  }
+  70% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.danger-vignette-active {
+  animation: dangerVignetteFlash 1.15s ease-out forwards;
+}
+
+/* Subtle screen shake for landslide/collapse bad endings */
+@keyframes screenShake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  12% { transform: translate3d(-7px, 4px, 0); }
+  24% { transform: translate3d(7px, -5px, 0); }
+  36% { transform: translate3d(-6px, -3px, 0); }
+  48% { transform: translate3d(5px, 5px, 0); }
+  60% { transform: translate3d(-4px, 2px, 0); }
+  75% { transform: translate3d(3px, -2px, 0); }
+  88% { transform: translate3d(-2px, 1px, 0); }
+}
+
+.screen-shake-active {
+  animation: screenShake 0.65s ease-out;
+}
+
+/* Subtle custom scrollbar inside scrollable question panels on mobile */
+.panel-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.panel-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.25);
+}
+.panel-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .danger-vignette-active,
+  .screen-shake-active {
+    animation: none !important;
+  }
+}
